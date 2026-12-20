@@ -1,0 +1,31 @@
+media:
+  input: src/assets/posters
+  output: /northernlightstheatre/assets/posters
+content:
+  - name: shows
+    label: Shows
+    type: file
+    path: src/content/shows.json
+    list: true
+    fields:
+      - { name: title, label: Show title, type: string, required: true }
+      - name: start
+        label: Opening date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: final
+        label: Final date (leave blank for one day)
+        type: date
+        options: { format: yyyy-MM-dd }
+      - { name: venue, label: Venue, type: string }
+      - { name: description, label: About the show, type: text }
+      - { name: poster, label: Poster, type: image }
+      - { name: tickets, label: Booking URL, type: string }
+  - name: contact
+    label: Contact
+    type: file
+    path: src/content/contact.json
+    fields:
+      - { name: message, label: Introduction, type: text, required: true }
+      - { name: email, label: Email address, type: string, required: true }

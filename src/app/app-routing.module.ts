@@ -1,10 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { ShowsComponent } from './shows.component';
+import { ContactComponent } from './contact.component';
+
+const routes: Routes = [
+  { path: '', component: ShowsComponent, data: { previous: false } },
+  { path: 'previous', component: ShowsComponent, data: { previous: true } },
+  { path: 'contact', component: ContactComponent },
+  { path: '**', redirectTo: '' }
+];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { useHash: true, scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

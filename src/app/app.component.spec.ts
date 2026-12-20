@@ -1,35 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
-import { AppComponent } from './app.component';
+import { showsForPage } from './shows.component';
 
-describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
+describe('Show listings', () => {
+  const entries = [
+    { title: 'Next', start: '2027-05-01' },
+    { title: 'One night', start: '2027-04-01', final: '' },
+    { title: 'On tour', start: '2027-03-10', final: '2027-04-02' }
+  ];
+
+  it('keeps a run listed through its final day, before later openings', () => {
+    expect(showsForPage(entries, false, '2027-04-02')).toEqual([entries[2], entries[0]]);
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have as title 'github-pages-angular'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('github-pages-angular');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('github-pages-angular app is running!');
+  it('archives single dates and completed runs by most recent finish', () => {
+    expect(showsForPage(entries, true, '2027-04-03')).toEqual([entries[2], entries[1]]);
   });
 });

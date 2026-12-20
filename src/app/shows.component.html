@@ -1,0 +1,21 @@
+<h2>{{ previous ? 'Previous Shows' : 'Upcoming Shows' }}</h2>
+<ng-container *ngIf="!listings.length">
+  <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
+  <ng-template #comingSoon>
+    <p>Our next show will be announced soon.</p>
+    <a routerLink="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
+  </ng-template>
+</ng-container>
+<article *ngFor="let show of listings">
+  <img *ngIf="show.poster" [src]="show.poster" [alt]="show.title + ' poster'" loading="lazy">
+  <div>
+    <time [attr.datetime]="show.start">{{ show.start | date:'d MMM yyyy' }}</time>
+    <ng-container *ngIf="show.final && show.final !== show.start">
+      &ndash; <time [attr.datetime]="show.final">{{ show.final | date:'d MMM yyyy' }}</time>
+    </ng-container>
+    <h3>{{ show.title }}</h3>
+    <strong *ngIf="show.venue">{{ show.venue }}</strong>
+    <p *ngIf="show.description">{{ show.description }}</p>
+    <a *ngIf="!previous && show.tickets" [href]="show.tickets">Book tickets &rarr;</a>
+  </div>
+</article>
