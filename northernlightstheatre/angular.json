@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "github-pages-angular": {
+    "northernlightstheatre": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:application": {
@@ -20,7 +20,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/github-pages-angular",
+            "outputPath": "dist/northernlightstheatre",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -71,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "github-pages-angular:build:production"
+              "browserTarget": "northernlightstheatre:build:production"
             },
             "development": {
-              "browserTarget": "github-pages-angular:build:development"
+              "browserTarget": "northernlightstheatre:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -82,7 +82,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "github-pages-angular:build"
+            "browserTarget": "northernlightstheatre:build"
           }
         },
         "test": {
@@ -105,5 +105,5 @@
       }
     }
   },
-  "defaultProject": "github-pages-angular"
+  "defaultProject": "northernlightstheatre"
 }

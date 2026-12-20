@@ -1,12 +1,12 @@
 {
-  "name": "github-pages-angular",
+  "name": "northernlightstheatre",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
-    "build:gh-pages": "ng build --configuration production --base-href=/github-pages-angular/",
+    "build:gh-pages": "ng build --configuration production --base-href=/northernlightstheatre/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
