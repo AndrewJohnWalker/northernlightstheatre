@@ -69,11 +69,29 @@ main {
   .bar { flex-direction: column; gap: min(2vh, 16px); width: 100%; }
   nav { width: 96%; font-size: clamp(12px, 3.5vw, 15px); column-gap: 3vw; }
 }
-@media (max-width: 640px) {
-  nav { max-width: 440px; }
-}
-@media (max-height: 520px) {
+button { display: none; }
+@media (max-height: 520px) and (min-width: 901px) {
   .bar { padding: 4px 0; }
   .brand { display: none; }
   nav { margin: auto; }
+}
+@media (max-width: 900px) {
+  .bar { flex-direction: row; flex-wrap: wrap; width: 90%; padding: 10px 0; gap: 6px; }
+  .brand { font-size: 13px; gap: 8px; }
+  .brand img { width: 34px; height: 34px; }
+  small { margin-top: 0; font-size: 9px; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    color: white;
+    border: 0;
+    cursor: pointer;
+  }
+  nav { display: none; width: 100%; font-size: 16px; }
+  nav.open { display: flex; flex-direction: column; align-items: stretch; }
+  nav a { padding: 10px 12px; }
+  main { padding: 8px 0 28px; }
 }

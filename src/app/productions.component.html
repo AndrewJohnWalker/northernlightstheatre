@@ -46,22 +46,22 @@
   <a class="back" [routerLink]="listPath" queryParamsHandling="preserve">&larr; {{ heading }}</a>
   <h1>{{ production.title }}</h1>
   <article>
+    <div class="booking">
+      <span class="status">{{ production.status }}</span>
+      <a class="cta" *ngIf="production.status === 'On sale' && production.tickets" [href]="production.tickets">
+        Book tickets &rarr;
+      </a>
+    </div>
     <img class="poster" *ngIf="production.poster" [src]="production.poster" [alt]="production.title + ' poster'" loading="lazy">
     <div class="production">
-      <span class="status">{{ production.status }}</span>
       <p *ngIf="production.description">{{ production.description }}</p>
       <h2 class="schedule" *ngIf="production.performances.length">Performances</h2>
       <p *ngIf="!previous && !production.performances.length">Dates to be announced</p>
       <div class="performance" *ngFor="let performance of production.performances">
-        <div>
-          <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>
-          <span *ngIf="performance.time"> &middot; {{ performance.time }}</span>
-          <div *ngIf="performance.venue">{{ performance.venue }}</div>
-          <div *ngIf="performance.prices && !previous">{{ performance.prices }}</div>
-        </div>
-        <a *ngIf="production.status === 'On sale' && performance.tickets" [href]="performance.tickets">
-          Book tickets &rarr;
-        </a>
+        <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>
+        <span *ngIf="performance.time"> &middot; {{ performance.time }}</span>
+        <div *ngIf="performance.venue">{{ performance.venue }}</div>
+        <div *ngIf="performance.prices && !previous">{{ performance.prices }}</div>
       </div>
       <details *ngIf="production.credits">
         <summary>Cast and crew</summary>

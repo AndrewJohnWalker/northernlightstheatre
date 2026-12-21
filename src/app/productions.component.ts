@@ -9,12 +9,12 @@ interface Performance {
   time?: string | null;
   venue?: string | null;
   prices?: string | null;
-  tickets?: string | null;
 }
 
 interface Production {
   title: string;
   status: string;
+  tickets?: string | null;
   performances?: Performance[] | null;
   description?: string | null;
   poster?: string | null;

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-home',
   template: `
     <h1>Northern Lights <span>Theatre</span></h1>
-    <a routerLink="/upcoming">View upcoming productions <span aria-hidden="true">&rarr;</span></a>
+    <a class="cta" routerLink="/upcoming">View upcoming productions <span aria-hidden="true">&rarr;</span></a>
   `,
   styleUrls: ['./home.component.css']
 })

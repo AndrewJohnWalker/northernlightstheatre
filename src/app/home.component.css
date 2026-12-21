@@ -25,13 +25,3 @@ h1 span::before, h1 span::after {
   background: var(--mint);
 }
 h1 span::before { margin-right: .65em; }
-a {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: 30px;
-  background: var(--mint);
-  color: #04060f;
-  font-size: 16px;
-  text-decoration: none;
-}
-a:hover { background: white; color: #04060f; }

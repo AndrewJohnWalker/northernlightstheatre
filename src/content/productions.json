@@ -4,13 +4,13 @@
     "poster": "/northernlightstheatre/assets/posters/Screenshot 2025-10-01 084450.png",
     "description": "Testing test test",
     "status": "On sale",
+    "tickets": "https://www.ticketsource.com/northern-lights-theatre",
     "performances": [
       {
         "date": "2026-12-21",
         "time": "19:30",
         "venue": "Stephen Hill Methodist church",
-        "prices": "£10",
-        "tickets": "https://www.ticketsource.com/northern-lights-theatre"
+        "prices": "£10"
       },
       {
         "date": "2026-12-19",

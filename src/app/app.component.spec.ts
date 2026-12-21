@@ -93,16 +93,15 @@ describe('Production listings', () => {
 
   it('keeps extras and booking links off cards and shows them on the appropriate detail page', () => {
     const { fixture, request, page, snapshot } = renderPage();
-    const performances = ['North', 'South'].map(venue => ({
-      venue, date: '2099-04-02', tickets: `https://example.org/${venue}`
-    }));
+    const performances = ['North', 'South'].map(venue => ({ venue, date: '2099-04-02' }));
+    const tickets = 'https://example.org/tickets';
     request.flush([
       {
-        title: 'Tour', status: 'On sale', performances,
+        title: 'Tour', status: 'On sale', performances, tickets,
         credits: 'Director', photos: ['assets/star.svg'],
         reviews: [{ source: 'Theatre review', url: 'https://example.org/review' }]
       },
-      { title: 'Full', status: 'Sold out', performances }
+      { title: 'Full', status: 'Sold out', performances, tickets }
     ]);
     fixture.detectChanges();
     expect(page.querySelectorAll('a.card h2').length).toBe(2);
@@ -111,11 +110,12 @@ describe('Production listings', () => {
     snapshot.params.title = 'Tour';
     fixture.detectChanges();
     expect(page.querySelectorAll('details').length).toBe(3);
-    const links = page.querySelectorAll<HTMLAnchorElement>('.performance a');
-    expect(Array.from(links, link => link.href)).toEqual(performances.map(item => item.tickets));
+    expect(page.querySelectorAll('.performance').length).toBe(2);
+    expect(page.querySelectorAll(`article a[href="${tickets}"]`).length).toBe(1);
+    expect(page.querySelector('.booking a')?.getAttribute('href')).toBe(tickets);
     snapshot.params.title = 'Full';
     fixture.detectChanges();
     expect(page.querySelector('h1')?.textContent).toBe('Full');
-    expect(page.querySelector('.performance a')).toBeNull();
+    expect(page.querySelector('.booking a')).toBeNull();
   });
 });

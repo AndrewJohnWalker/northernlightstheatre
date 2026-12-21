@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
   gap: 20px;
-  margin-top: 28px;
 }
 .card, article {
   display: flex;
@@ -10,11 +9,11 @@
   border: 1px solid #ffffff24;
   border-radius: 12px;
   text-align: left;
+  padding: clamp(14px, 2vw, 24px);
 }
 .card {
   align-items: center;
   gap: clamp(14px, 2vw, 24px);
-  padding: clamp(14px, 2vw, 24px);
   color: #c2c7d8;
   text-decoration: none;
   font-size: 15px;
@@ -28,11 +27,11 @@
 .card img { width: 32%; max-height: 210px; object-fit: contain; border-radius: 5px; }
 .view { display: block; color: var(--mint); margin-top: 14px; }
 .back { display: inline-block; margin-bottom: 16px; }
+.cards, article { margin-top: clamp(14px, 3vw, 28px); }
 article {
-  gap: 36px;
+  flex-wrap: wrap;
+  gap: 18px 36px;
   align-items: flex-start;
-  padding: clamp(16px, 3vw, 36px);
-  margin-top: 28px;
 }
 .poster {
   width: min(32%, 225px);
@@ -44,23 +43,27 @@ time, .status { color: var(--mint); }
 .card h2 { color: white; margin: 6px 0 10px; font: normal clamp(24px, 4vw, 34px)/1.1 Georgia, serif; }
 .schedule { font-size: 18px; margin: 24px 0 8px; }
 .performance, details { padding: 14px 0; border-top: 1px solid #ffffff24; }
-.performance {
+.booking {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
+.cta { padding: 11px 18px; font-weight: 600; }
+article p:first-child { margin-top: 0; }
 summary { cursor: pointer; color: var(--mint); }
 details > div { margin-top: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
 .gallery img { width: 100%; display: block; }
+@media (max-width: 900px) {
+  .back { display: none; }
+}
 @media (max-width: 580px) {
-  .cards { margin-top: 18px; gap: 14px; }
-  .card { font-size: 14px; }
   .card img { align-self: flex-start; }
-  article { flex-direction: column; align-items: stretch; gap: 22px; }
-  .poster { max-height: 28vh; object-fit: contain; width: 100%; align-self: center; }
+  article { gap: 14px; }
+  .poster { max-height: 25vh; object-fit: contain; width: 100%; }
+  .schedule { margin-top: 14px; }
 }
 .year, .pagination {
   display: flex;
