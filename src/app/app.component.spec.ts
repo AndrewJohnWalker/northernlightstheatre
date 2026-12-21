@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ProductionsComponent, productionsForPage } from './productions.component';
+import { ProductionCatalogue, ProductionsComponent, productionsForPage } from './productions.component';
 
 describe('Production listings', () => {
   const entries = [
@@ -45,27 +47,64 @@ describe('Production listings', () => {
     expect(productionsForPage(completed, true, '2027-04-01').length).toBe(1);
   });
 
-  it('keeps extras and booking links off cards and shows them on the appropriate detail page', () => {
-    const snapshot = { data: { previous: false }, params: { title: '' } };
+  function renderPage(previous = false) {
+    const snapshot = { data: { previous }, params: { title: '' } };
+    const queryParamMap = new BehaviorSubject(convertToParamMap({}));
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule, HttpClientTestingModule],
       declarations: [ProductionsComponent],
-      providers: [{ provide: ActivatedRoute, useValue: { snapshot } }]
+      providers: [ProductionCatalogue, { provide: ActivatedRoute, useValue: { snapshot, queryParamMap } }]
     });
     const fixture = TestBed.createComponent(ProductionsComponent);
+    const request = TestBed.inject(HttpTestingController).expectOne('assets/content/productions.json');
+    const page: HTMLElement = fixture.nativeElement;
+    return { fixture, request, page, snapshot, queryParamMap };
+  }
+
+  it('paginates upcoming productions and uses thumbnails instead of full posters', () => {
+    const { fixture, request, page, queryParamMap } = renderPage();
+    request.flush(Array.from({ length: 7 }, (_, i) => ({
+      title: `Play ${i}`, status: 'Coming soon', poster: 'poster.webp', thumbnail: 'thumb.webp'
+    })));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.card').length).toBe(6);
+    expect(page.querySelectorAll('.pagination').length).toBe(1);
+    expect(page.querySelector('.card .pagination')).toBeNull();
+    expect(page.querySelector('.card img')?.getAttribute('src')).toBe('thumb.webp');
+    queryParamMap.next(convertToParamMap({ page: 2 }));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.card').length).toBe(1);
+    expect(page.querySelector('.card h2')?.textContent).toBe('Play 6');
+  });
+
+  it('filters the archive across performance years before paginating', () => {
+    const { fixture, request, page, queryParamMap } = renderPage(true);
+    request.flush(Array.from({ length: 13 }, (_, i) => ({
+      title: `Play ${i}`, status: 'Completed', performances: i === 0
+        ? [{ date: '2023-12-31' }, { date: '2024-01-01' }] : [{ date: '2024-02-01' }]
+    })));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.card').length).toBe(12);
+    queryParamMap.next(convertToParamMap({ page: 2, year: '2023' }));
+    fixture.detectChanges();
+    expect(page.querySelector('.card h2')?.textContent).toBe('Play 0');
+    expect(page.querySelector('.pagination')).toBeNull();
+  });
+
+  it('keeps extras and booking links off cards and shows them on the appropriate detail page', () => {
+    const { fixture, request, page, snapshot } = renderPage();
     const performances = ['North', 'South'].map(venue => ({
-      venue, date: '2027-04-02', tickets: `https://example.org/${venue}`
+      venue, date: '2099-04-02', tickets: `https://example.org/${venue}`
     }));
-    fixture.componentInstance.listings.splice(0, fixture.componentInstance.listings.length, ...productionsForPage([
+    request.flush([
       {
         title: 'Tour', status: 'On sale', performances,
         credits: 'Director', photos: ['assets/star.svg'],
         reviews: [{ source: 'Theatre review', url: 'https://example.org/review' }]
       },
       { title: 'Full', status: 'Sold out', performances }
-    ], false, '2027-04-01'));
+    ]);
     fixture.detectChanges();
-    const page: HTMLElement = fixture.nativeElement;
     expect(page.querySelectorAll('a.card h2').length).toBe(2);
     expect(page.querySelector('.performance')).toBeNull();
     expect(page.querySelector('details, .gallery, .card img')).toBeNull();

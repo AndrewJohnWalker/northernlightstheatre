@@ -62,3 +62,20 @@ details > div { margin-top: 14px; }
   article { flex-direction: column; align-items: stretch; gap: 22px; }
   .poster { max-height: 28vh; object-fit: contain; width: 100%; align-self: center; }
 }
+.year, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 15px;
+}
+.year select {
+  background: #050a18;
+  border: 1px solid #ffffff50;
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+}
+.pagination { margin-top: 24px; }
+.pagination a { padding: 12px 0; }

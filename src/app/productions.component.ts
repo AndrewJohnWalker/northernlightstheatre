@@ -1,7 +1,8 @@
 import { formatDate } from '@angular/common';
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import productions from '../content/productions.json';
+import { HttpClient } from '@angular/common/http';
+import { Component, Injectable, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { combineLatest, map, shareReplay, Subscription } from 'rxjs';
 
 interface Performance {
   date: string;
@@ -17,9 +18,31 @@ interface Production {
   performances?: Performance[] | null;
   description?: string | null;
   poster?: string | null;
+  thumbnail?: string;
   photos?: string[] | null;
+  gallery?: { full: string; thumbnail: string }[];
   reviews?: { source: string; text?: string | null; url?: string | null }[] | null;
   credits?: string | null;
+}
+
+function localImage(url: string) {
+  return url.replace(/^\/northernlightstheatre\/assets\//, 'assets/');
+}
+
+@Injectable()
+export class ProductionCatalogue {
+  readonly entries = this.http.get<Production[]>('assets/content/productions.json').pipe(
+    map(entries => entries.map(entry => ({
+      ...entry,
+      poster: entry.poster && localImage(entry.poster),
+      gallery: entry.gallery ?? entry.photos?.map(url => ({
+        full: localImage(url), thumbnail: localImage(url)
+      }))
+    }))),
+    shareReplay(1)
+  );
+
+  constructor(private http: HttpClient) {}
 }
 
 export function productionsForPage(entries: Production[], previous: boolean, today: string) {
@@ -57,11 +80,19 @@ export function productionsForPage(entries: Production[], previous: boolean, tod
   templateUrl: './productions.component.html',
   styleUrls: ['./productions.component.css']
 })
-export class ProductionsComponent {
+export class ProductionsComponent implements OnDestroy {
   readonly previous: boolean = this.route.snapshot.data['previous'];
   readonly listPath = this.previous ? '/previous' : '/upcoming';
   readonly heading = this.previous ? 'Previous Productions' : 'Upcoming Productions';
-  readonly listings = productionsForPage(productions, this.previous, formatDate(new Date(), 'yyyy-MM-dd', 'en'));
+  readonly pageSize = this.previous ? 12 : 6;
+  listings: ReturnType<typeof productionsForPage> = [];
+  years: string[] = [];
+  year = '';
+  page = 1;
+  pageCount = 1;
+  loading = true;
+  failed = false;
+  private readonly subscription: Subscription;
 
   get selected() {
     const { title, occurrence = 0 } = this.route.snapshot.params;
@@ -69,5 +100,45 @@ export class ProductionsComponent {
     return this.listings.find(item => item.title === title && item.occurrence === Number(occurrence));
   }
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private router: Router, catalogue: ProductionCatalogue) {
+    const entries = catalogue.entries.pipe(
+      map(items => {
+        const all = productionsForPage(items, this.previous, formatDate(new Date(), 'yyyy-MM-dd', 'en'));
+        const years = new Set<string>();
+        if (this.previous) {
+          for (const item of all) {
+            for (const performance of item.performances) years.add(performance.date.slice(0, 4));
+          }
+        }
+        return { all, years: [...years].sort().reverse() };
+      })
+    );
+    this.subscription = combineLatest([entries, route.queryParamMap]).subscribe({
+      next: ([{ all, years }, params]) => {
+        this.loading = false;
+        this.years = years;
+        const year = params.get('year') || '';
+        this.year = years.includes(year) ? year : '';
+        this.listings = this.year
+          ? all.filter(item => item.performances.some(performance => performance.date.startsWith(this.year)))
+          : all;
+        this.pageCount = Math.max(1, Math.ceil(this.listings.length / this.pageSize));
+        const page = Number(params.get('page'));
+        this.page = Number.isInteger(page) ? Math.min(this.pageCount, Math.max(1, page)) : 1;
+      },
+      error: error => {
+        this.loading = false;
+        this.failed = true;
+        console.error('Unable to load productions', error);
+      }
+    });
+  }
+
+  filterYear(year: string) {
+    this.router.navigate([this.listPath], { queryParams: { year: year || null } });
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
 }

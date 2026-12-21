@@ -12,7 +12,9 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` locally or `npm run build:gh-pages` for the GitHub Pages subpath.
+These commands generate WebP thumbnails and full-size images in `dist/` without changing CMS originals.
+The productions pages fetch the catalogue separately from `assets/content/productions.json`.
 
 ## Running unit tests
 

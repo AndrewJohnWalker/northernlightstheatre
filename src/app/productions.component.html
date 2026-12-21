@@ -1,6 +1,14 @@
 <ng-template #cards>
   <h1>{{ heading }}</h1>
-  <ng-container *ngIf="!listings.length">
+  <p *ngIf="loading" role="status">Loading productions&hellip;</p>
+  <p *ngIf="failed" role="alert">Productions could not be loaded. Please refresh the page to try again.</p>
+  <label *ngIf="years.length" class="year">Performance year
+    <select #yearFilter [value]="year" (change)="filterYear(yearFilter.value)">
+      <option value="">All years</option>
+      <option *ngFor="let option of years" [value]="option" [selected]="option === year">{{ option }}</option>
+    </select>
+  </label>
+  <ng-container *ngIf="!loading && !failed && !listings.length">
     <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
     <ng-template #comingSoon>
       <p>Our next production will be announced soon.</p>
@@ -8,9 +16,10 @@
     </ng-template>
   </ng-container>
   <div class="cards">
-    <a class="card" *ngFor="let production of listings"
+    <a class="card" *ngFor="let production of listings | slice:(page - 1) * pageSize:page * pageSize"
+       queryParamsHandling="preserve"
        [routerLink]="[listPath, production.title, { occurrence: production.occurrence }]">
-      <img *ngIf="production.poster" [src]="production.poster" alt="" loading="lazy">
+      <img *ngIf="production.poster" [src]="production.thumbnail || production.poster" alt="" loading="lazy">
       <div class="production">
         <span class="status">{{ production.status }}</span>
         <h2>{{ production.title }}</h2>
@@ -25,9 +34,16 @@
       </div>
     </a>
   </div>
+  <nav *ngIf="pageCount > 1" class="pagination" aria-label="Production pages">
+    <a *ngIf="page > 1" [routerLink]="listPath" [queryParams]="{ page: page - 1 }"
+       queryParamsHandling="merge">&larr; Previous</a>
+    <span aria-live="polite">Page {{ page }} of {{ pageCount }}</span>
+    <a *ngIf="page < pageCount" [routerLink]="listPath" [queryParams]="{ page: page + 1 }"
+       queryParamsHandling="merge">Next &rarr;</a>
+  </nav>
 </ng-template>
 <ng-container *ngIf="selected as production; else cards">
-  <a class="back" [routerLink]="listPath">&larr; {{ heading }}</a>
+  <a class="back" [routerLink]="listPath" queryParamsHandling="preserve">&larr; {{ heading }}</a>
   <h1>{{ production.title }}</h1>
   <article>
     <img class="poster" *ngIf="production.poster" [src]="production.poster" [alt]="production.title + ' poster'" loading="lazy">
@@ -59,11 +75,11 @@
           <ng-template #source>{{ review.source }}</ng-template>
         </div>
       </details>
-      <details *ngIf="production.photos?.length">
+      <details *ngIf="production.gallery?.length">
         <summary>Production photographs</summary>
         <div class="gallery">
-          <a *ngFor="let photo of production.photos; index as i" [href]="photo">
-            <img [src]="photo" [alt]="production.title + ' production photograph ' + (i + 1)" loading="lazy">
+          <a *ngFor="let photo of production.gallery; index as i" [href]="photo.full">
+            <img [src]="photo.thumbnail" [alt]="production.title + ' production photograph ' + (i + 1)" loading="lazy">
           </a>
         </div>
       </details>
