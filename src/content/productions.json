@@ -18,6 +18,15 @@
         "venue": "AAA"
       }
     ],
+    "photos": [
+      "/northernlightstheatre/assets/posters/Screenshot 2025-10-01 140403.png"
+    ],
+    "reviews": [
+      {
+        "source": "Review",
+        "text": "It was good"
+      }
+    ],
     "credits": "test"
   },
   {
