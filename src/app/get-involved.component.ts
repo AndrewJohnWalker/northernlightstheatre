@@ -4,24 +4,19 @@ import { AuditionsService } from './auditions.service';
 @Component({
   selector: 'app-get-involved',
   template: `
-    <h1>Get Involved</h1>
+    <h1>Auditions</h1>
     <ng-container *ngIf="auditions.state | async as state">
-      <p *ngIf="state.failed" role="alert">Audition notices could not be loaded. Please contact us for details.</p>
-      <section *ngIf="state.notices.length" aria-labelledby="auditions-heading">
-        <h2 id="auditions-heading">Auditions</h2>
-        <article *ngFor="let notice of state.notices">
-          <h3>{{ notice.title }}</h3>
-          <p>{{ notice.description }}</p>
-          <p>Apply by <time [attr.datetime]="notice.deadline">{{ notice.deadline | date:'d MMMM yyyy' }}</time></p>
-          <a *ngIf="notice.applicationUrl" class="cta" [href]="notice.applicationUrl">
-            Application form <span aria-hidden="true">&nearr;</span>
-          </a>
-        </article>
-      </section>
+      <p *ngIf="state.failed" role="alert">Audition notices could not be loaded. Please refresh the page to try again.</p>
+      <p *ngIf="!state.failed && !state.notices.length">There are no current audition notices.</p>
+      <article *ngFor="let notice of state.notices">
+        <h2>{{ notice.title }}</h2>
+        <p>{{ notice.description }}</p>
+        <p>Apply by <time [attr.datetime]="notice.deadline">{{ notice.deadline | date:'d MMMM yyyy' }}</time></p>
+        <a *ngIf="notice.applicationUrl" class="cta" [href]="notice.applicationUrl">
+          Application form <span aria-hidden="true">&nearr;</span>
+        </a>
+      </article>
     </ng-container>
-    <p>Interested in performing on stage or helping behind the scenes?</p>
-    <p>Tell us what you’d like to do and ask about our next production.</p>
-    <a routerLink="/contact">Contact Us <span aria-hidden="true">&rarr;</span></a>
   `,
   styles: [`
     article {
@@ -33,7 +28,7 @@ import { AuditionsService } from './auditions.service';
       border-radius: 12px;
       text-align: left;
     }
-    h3 { margin: 0; font: normal 30px Georgia, serif; }
+    h2 { margin: 0; font: normal 30px Georgia, serif; }
     time { color: var(--mint); }
   `]
 })

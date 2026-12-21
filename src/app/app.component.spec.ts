@@ -27,11 +27,11 @@ describe('Audition notices', () => {
     return { header, content };
   }
 
-  it('hides inactive auditions and navigation but keeps direct contact available', () => {
+  it('hides inactive auditions from navigation and shows an empty notice on direct visits', () => {
     const { header, content } = render([{ ...notice, published: false }]);
     expect(header.textContent).not.toContain('Get Involved');
-    expect(content.querySelector('section')).toBeNull();
-    expect(content.querySelector('a')?.textContent).toContain('Contact Us');
+    expect(content.textContent).toContain('There are no current audition notices.');
+    expect(content.querySelector('article, a')).toBeNull();
   });
 
   it('keeps published notices after the deadline and only links supplied forms', () => {
@@ -44,7 +44,7 @@ describe('Audition notices', () => {
     expect(content.querySelectorAll('article').length).toBe(2);
     expect(content.textContent).not.toContain('Draft');
     expect(content.querySelector('time')?.textContent).toBe('1 January 2020');
-    expect(content.querySelectorAll('article a').length).toBe(1);
+    expect(content.querySelectorAll('a').length).toBe(1);
     expect(content.querySelector('article a')?.getAttribute('href')).toBe('https://example.org/apply');
   });
 });
