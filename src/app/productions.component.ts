@@ -1,7 +1,7 @@
 import { formatDate } from '@angular/common';
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import shows from '../content/shows.json';
+import productions from '../content/productions.json';
 
 interface Performance {
   date: string;
@@ -11,7 +11,7 @@ interface Performance {
   tickets?: string | null;
 }
 
-interface Show {
+interface Production {
   title: string;
   status: string;
   performances: Performance[];
@@ -22,36 +22,36 @@ interface Show {
   credits?: string | null;
 }
 
-export function showsForPage(entries: Show[], previous: boolean, today: string) {
+export function productionsForPage(entries: Production[], previous: boolean, today: string) {
   return entries
-    .map(show => {
-      const schedule = [...show.performances].sort((a, b) =>
+    .map(production => {
+      const schedule = [...production.performances].sort((a, b) =>
         a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')
       );
       if (!schedule.length) {
-        throw new Error(`Missing performance dates for ${show.title}`);
+        throw new Error(`Missing performance dates for ${production.title}`);
       }
       const remaining = schedule.filter(performance => performance.date >= today);
-      const completed = show.status === 'Completed' || !remaining.length;
+      const completed = production.status === 'Completed' || !remaining.length;
       return {
-        ...show,
-        status: completed ? 'Completed' : show.status,
+        ...production,
+        status: completed ? 'Completed' : production.status,
         performances: completed ? schedule : remaining,
         sortDate: completed ? schedule[schedule.length - 1].date : remaining[0].date
       };
     })
-    .filter(show => (show.status === 'Completed') === previous)
+    .filter(production => (production.status === 'Completed') === previous)
     .sort((a, b) => previous ? b.sortDate.localeCompare(a.sortDate) : a.sortDate.localeCompare(b.sortDate));
 }
 
 @Component({
-  selector: 'app-shows',
-  templateUrl: './shows.component.html',
-  styleUrls: ['./shows.component.css']
+  selector: 'app-productions',
+  templateUrl: './productions.component.html',
+  styleUrls: ['./productions.component.css']
 })
-export class ShowsComponent {
+export class ProductionsComponent {
   readonly previous: boolean = this.route.snapshot.data['previous'];
-  readonly listings = showsForPage(shows, this.previous, formatDate(new Date(), 'yyyy-MM-dd', 'en'));
+  readonly listings = productionsForPage(productions, this.previous, formatDate(new Date(), 'yyyy-MM-dd', 'en'));
 
   constructor(private route: ActivatedRoute) {}
 }

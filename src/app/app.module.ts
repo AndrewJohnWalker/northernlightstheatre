@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { ShowsComponent } from './shows.component';
+import { ProductionsComponent } from './productions.component';
 import { ContactComponent } from './contact.component';
 import { HomeComponent } from './home.component';
 import { GetInvolvedComponent } from './get-involved.component';
@@ -12,7 +12,7 @@ import { GetInvolvedComponent } from './get-involved.component';
   declarations: [
     AppComponent,
     HomeComponent,
-    ShowsComponent,
+    ProductionsComponent,
     GetInvolvedComponent,
     ContactComponent
   ],

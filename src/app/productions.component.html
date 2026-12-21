@@ -6,41 +6,41 @@
     <a routerLink="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
   </ng-template>
 </ng-container>
-<article *ngFor="let show of listings">
-  <img class="poster" *ngIf="show.poster" [src]="show.poster" [alt]="show.title + ' poster'" loading="lazy">
+<article *ngFor="let production of listings">
+  <img class="poster" *ngIf="production.poster" [src]="production.poster" [alt]="production.title + ' poster'" loading="lazy">
   <div class="production">
-    <span class="status">{{ show.status }}</span>
-    <h2>{{ show.title }}</h2>
-    <p *ngIf="show.description">{{ show.description }}</p>
+    <span class="status">{{ production.status }}</span>
+    <h2>{{ production.title }}</h2>
+    <p *ngIf="production.description">{{ production.description }}</p>
     <h3>Performances</h3>
-    <div class="performance" *ngFor="let performance of show.performances">
+    <div class="performance" *ngFor="let performance of production.performances">
       <div>
         <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>
         <span *ngIf="performance.time"> &middot; {{ performance.time }}</span>
         <div *ngIf="performance.venue">{{ performance.venue }}</div>
         <div *ngIf="performance.prices && !previous">{{ performance.prices }}</div>
       </div>
-      <a *ngIf="show.status === 'On sale' && performance.tickets" [href]="performance.tickets">
+      <a *ngIf="production.status === 'On sale' && performance.tickets" [href]="performance.tickets">
         Book tickets &rarr;
       </a>
     </div>
-    <details *ngIf="show.credits">
+    <details *ngIf="production.credits">
       <summary>Cast and crew</summary>
-      <p>{{ show.credits }}</p>
+      <p>{{ production.credits }}</p>
     </details>
-    <details *ngIf="show.reviews?.length">
+    <details *ngIf="production.reviews?.length">
       <summary>Reviews</summary>
-      <div *ngFor="let review of show.reviews">
+      <div *ngFor="let review of production.reviews">
         <p *ngIf="review.text">{{ review.text }}</p>
         <a *ngIf="review.url; else source" [href]="review.url">{{ review.source }} &nearr;</a>
         <ng-template #source>{{ review.source }}</ng-template>
       </div>
     </details>
-    <details *ngIf="show.photos?.length">
+    <details *ngIf="production.photos?.length">
       <summary>Production photographs</summary>
       <div class="gallery">
-        <a *ngFor="let photo of show.photos; index as i" [href]="photo">
-          <img [src]="photo" [alt]="show.title + ' production photograph ' + (i + 1)" loading="lazy">
+        <a *ngFor="let photo of production.photos; index as i" [href]="photo">
+          <img [src]="photo" [alt]="production.title + ' production photograph ' + (i + 1)" loading="lazy">
         </a>
       </div>
     </details>

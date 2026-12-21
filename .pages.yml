@@ -2,10 +2,10 @@ media:
   input: src/assets/posters
   output: /northernlightstheatre/assets/posters
 content:
-  - name: shows
+  - name: productions
     label: Productions
     type: file
-    path: src/content/shows.json
+    path: src/content/productions.json
     list: true
     fields:
       - { name: title, label: Production title, type: string, required: true }
