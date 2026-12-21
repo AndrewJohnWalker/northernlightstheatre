@@ -4,7 +4,7 @@ import contact from '../content/contact.json';
 @Component({
   selector: 'app-contact',
   template: `
-    <h2>Contact</h2>
+    <h1>Contact</h1>
     <p>{{ contact.message }}</p>
     <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
   `

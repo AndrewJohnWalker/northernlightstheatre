@@ -3,9 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { ShowsComponent } from './shows.component';
 import { ContactComponent } from './contact.component';
+import { HomeComponent } from './home.component';
 
 const routes: Routes = [
-  { path: '', component: ShowsComponent, data: { previous: false } },
+  { path: '', component: HomeComponent },
+  { path: 'upcoming', component: ShowsComponent, data: { previous: false } },
   { path: 'previous', component: ShowsComponent, data: { previous: true } },
   { path: 'contact', component: ContactComponent },
   { path: '**', redirectTo: '' }

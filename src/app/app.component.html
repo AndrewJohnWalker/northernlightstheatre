@@ -5,12 +5,11 @@
       <span>Northern Lights<small>Theatre</small></span>
     </a>
     <nav aria-label="Main">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Upcoming Shows</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/upcoming" routerLinkActive="active">Upcoming Shows</a>
       <a routerLink="/previous" routerLinkActive="active">Previous Shows</a>
       <a routerLink="/contact" routerLinkActive="active">Contact</a>
     </nav>
   </div>
-  <h1>Northern Lights <span>Theatre</span></h1>
 </header>
 <main><router-outlet></router-outlet></main>
-<footer>Northern Lights Theatre</footer>

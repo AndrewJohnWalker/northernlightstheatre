@@ -1,0 +1,11 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-home',
+  template: `
+    <h1>Northern Lights <span>Theatre</span></h1>
+    <a routerLink="/upcoming">View upcoming shows <span aria-hidden="true">&rarr;</span></a>
+  `,
+  styleUrls: ['./home.component.css']
+})
+export class HomeComponent {}

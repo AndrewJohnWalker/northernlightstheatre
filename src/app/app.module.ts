@@ -5,10 +5,12 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ShowsComponent } from './shows.component';
 import { ContactComponent } from './contact.component';
+import { HomeComponent } from './home.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    HomeComponent,
     ShowsComponent,
     ContactComponent
   ],

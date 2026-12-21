@@ -1,4 +1,4 @@
-<h2>{{ previous ? 'Previous Shows' : 'Upcoming Shows' }}</h2>
+<h1>{{ previous ? 'Previous Shows' : 'Upcoming Shows' }}</h1>
 <ng-container *ngIf="!listings.length">
   <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
   <ng-template #comingSoon>
@@ -13,7 +13,7 @@
     <ng-container *ngIf="show.final && show.final !== show.start">
       &ndash; <time [attr.datetime]="show.final">{{ show.final | date:'d MMM yyyy' }}</time>
     </ng-container>
-    <h3>{{ show.title }}</h3>
+    <h2>{{ show.title }}</h2>
     <strong *ngIf="show.venue">{{ show.venue }}</strong>
     <p *ngIf="show.description">{{ show.description }}</p>
     <a *ngIf="!previous && show.tickets" [href]="show.tickets">Book tickets &rarr;</a>
