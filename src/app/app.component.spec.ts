@@ -4,6 +4,50 @@ import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ProductionCatalogue, ProductionsComponent, productionsForPage } from './productions.component';
+import { AppComponent } from './app.component';
+import { GetInvolvedComponent } from './get-involved.component';
+
+describe('Audition notices', () => {
+  const notice = { title: 'Winter', description: 'Open auditions', deadline: '2020-01-01', published: true };
+
+  function render(notices: (typeof notice & { applicationUrl?: string })[]) {
+    TestBed.configureTestingModule({
+      imports: [RouterTestingModule, HttpClientTestingModule],
+      declarations: [AppComponent, GetInvolvedComponent]
+    });
+    const shell = TestBed.createComponent(AppComponent);
+    const page = TestBed.createComponent(GetInvolvedComponent);
+    shell.detectChanges();
+    page.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne('assets/content/auditions.json').flush(notices);
+    shell.detectChanges();
+    page.detectChanges();
+    const header: HTMLElement = shell.nativeElement;
+    const content: HTMLElement = page.nativeElement;
+    return { header, content };
+  }
+
+  it('hides inactive auditions and navigation but keeps direct contact available', () => {
+    const { header, content } = render([{ ...notice, published: false }]);
+    expect(header.textContent).not.toContain('Get Involved');
+    expect(content.querySelector('section')).toBeNull();
+    expect(content.querySelector('a')?.textContent).toContain('Contact Us');
+  });
+
+  it('keeps published notices after the deadline and only links supplied forms', () => {
+    const { header, content } = render([
+      { ...notice, applicationUrl: 'https://example.org/apply' },
+      { ...notice, title: 'Spring' },
+      { ...notice, title: 'Draft', published: false }
+    ]);
+    expect(header.textContent).toContain('Get Involved');
+    expect(content.querySelectorAll('article').length).toBe(2);
+    expect(content.textContent).not.toContain('Draft');
+    expect(content.querySelector('time')?.textContent).toBe('1 January 2020');
+    expect(content.querySelectorAll('article a').length).toBe(1);
+    expect(content.querySelector('article a')?.getAttribute('href')).toBe('https://example.org/apply');
+  });
+});
 
 describe('Production listings', () => {
   const entries = [
@@ -89,6 +133,18 @@ describe('Production listings', () => {
     fixture.detectChanges();
     expect(page.querySelector('.card h2')?.textContent).toBe('Play 0');
     expect(page.querySelector('.pagination')).toBeNull();
+  });
+
+  it('omits the completed status from archive cards and details', () => {
+    const { fixture, request, page, snapshot } = renderPage(true);
+    request.flush([{ title: 'Tour', status: 'Completed' }]);
+    fixture.detectChanges();
+    expect(page.querySelector('.card h2')?.textContent).toBe('Tour');
+    expect(page.querySelector('.status')).toBeNull();
+    snapshot.params.title = 'Tour';
+    fixture.detectChanges();
+    expect(page.querySelector('h1')?.textContent).toBe('Tour');
+    expect(page.querySelector('.status, .booking')).toBeNull();
   });
 
   it('keeps extras and booking links off cards and shows them on the appropriate detail page', () => {

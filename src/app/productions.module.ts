@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ProductionCatalogue, ProductionsComponent } from './productions.component';
@@ -13,7 +12,7 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [ProductionsComponent],
-  imports: [CommonModule, HttpClientModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, RouterModule.forChild(routes)],
   providers: [ProductionCatalogue]
 })
 export class ProductionsModule {}

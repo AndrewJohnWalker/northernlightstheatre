@@ -14,7 +14,7 @@
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       <a routerLink="/upcoming" routerLinkActive="active">Upcoming Productions</a>
       <a routerLink="/previous" routerLinkActive="active">Previous Productions</a>
-      <a routerLink="/get-involved" routerLinkActive="active">Get Involved</a>
+      <a *ngIf="(auditions.state | async)?.notices?.length" routerLink="/get-involved" routerLinkActive="active">Get Involved</a>
       <a routerLink="/contact" routerLinkActive="active">Contact Us</a>
     </nav>
   </div>

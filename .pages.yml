@@ -46,3 +46,22 @@ content:
           - { name: text, label: Review excerpt, type: text }
           - { name: url, label: External review URL, type: string, pattern: '^https?://\S+$' }
       - { name: credits, label: Cast and crew, type: text }
+  - name: auditions
+    label: Auditions
+    type: file
+    path: src/content/auditions.json
+    list: true
+    fields:
+      - { name: title, label: Production title, type: string, required: true }
+      - { name: description, label: Description and audition information, type: text, required: true }
+      - name: deadline
+        label: Application deadline
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - { name: applicationUrl, label: External application form URL, type: string, pattern: '^https?://\S+$' }
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Turn off to remove this notice from the website. The deadline does not remove it automatically.

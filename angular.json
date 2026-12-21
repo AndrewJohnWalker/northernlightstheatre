@@ -28,7 +28,7 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
-              { "glob": "productions.json", "input": "src/content", "output": "assets/content" }
+              { "glob": "{productions,auditions}.json", "input": "src/content", "output": "assets/content" }
             ],
             "styles": [
               "src/styles.css"

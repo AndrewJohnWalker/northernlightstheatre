@@ -1,11 +1,19 @@
 :host {
   margin: auto 0;
-  padding-bottom: min(10vh, 104px);
+  padding-bottom: min(3vh, 32px);
 }
 h1 {
   font-size: min(12vw, 14vh, 142px);
   --subtitle-size: clamp(14px, min(1.65vw, 3vh), 26px);
   --subtitle-gap: min(2.5vh, 22px);
   --line-width: 6vw;
-  margin: 0 0 min(6vh, 56px);
+  margin: 0;
 }
+.intro {
+  max-width: 65ch;
+  margin: clamp(20px, 4vh, 40px) auto;
+  font-size: clamp(16px, 1.5vw, 18px);
+  text-wrap: pretty;
+  text-shadow: 0 1px 4px #04060f, 0 0 12px #04060f;
+}
+.intro p { color: inherit; }

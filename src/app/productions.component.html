@@ -21,7 +21,7 @@
        [routerLink]="[listPath, production.title, { occurrence: production.occurrence }]">
       <img *ngIf="production.poster" [src]="production.thumbnail || production.poster" alt="" loading="lazy">
       <div class="production">
-        <span class="status">{{ production.status }}</span>
+        <span *ngIf="!previous" class="status">{{ production.status }}</span>
         <h2>{{ production.title }}</h2>
         <ng-container *ngIf="production.performances[0] as first; else undated">
           <time [attr.datetime]="first.date">{{ first.date | date:'EEE d MMM yyyy' }}</time>
@@ -46,7 +46,7 @@
   <a class="back" [routerLink]="listPath" queryParamsHandling="preserve">&larr; {{ heading }}</a>
   <h1>{{ production.title }}</h1>
   <article>
-    <div class="booking">
+    <div *ngIf="!previous" class="booking">
       <span class="status">{{ production.status }}</span>
       <a class="cta" *ngIf="production.status === 'On sale' && production.tickets" [href]="production.tickets">
         Book tickets &rarr;

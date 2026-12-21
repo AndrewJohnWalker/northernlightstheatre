@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AuditionsService } from './auditions.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   menuOpen = false;
+
+  constructor(readonly auditions: AuditionsService) {}
 }
