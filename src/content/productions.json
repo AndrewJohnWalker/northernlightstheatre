@@ -11,6 +11,11 @@
         "venue": "Stephen Hill Methodist church",
         "prices": "£10",
         "tickets": "https://www.ticketsource.com/northern-lights-theatre"
+      },
+      {
+        "date": "2026-12-19",
+        "time": "19:30",
+        "venue": "AAA"
       }
     ],
     "credits": "test"
