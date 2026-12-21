@@ -23,10 +23,13 @@ interface Production {
 }
 
 export function productionsForPage(entries: Production[], previous: boolean, today: string) {
+  const occurrences = new Map<string, number>();
   return entries
     .map(production => {
+      const occurrence = occurrences.get(production.title) || 0;
+      occurrences.set(production.title, occurrence + 1);
       if (!production.performances?.length) {
-        return { ...production, performances: [], sortDate: null };
+        return { ...production, occurrence, performances: [], sortDate: null };
       }
       const schedule = [...production.performances].sort((a, b) =>
         a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')
@@ -35,6 +38,7 @@ export function productionsForPage(entries: Production[], previous: boolean, tod
       const completed = production.status === 'Completed' || !remaining.length;
       return {
         ...production,
+        occurrence,
         status: completed ? 'Completed' : production.status,
         performances: completed ? schedule : remaining,
         sortDate: completed ? schedule[schedule.length - 1].date : remaining[0].date
@@ -55,7 +59,15 @@ export function productionsForPage(entries: Production[], previous: boolean, tod
 })
 export class ProductionsComponent {
   readonly previous: boolean = this.route.snapshot.data['previous'];
+  readonly listPath = this.previous ? '/previous' : '/upcoming';
+  readonly heading = this.previous ? 'Previous Productions' : 'Upcoming Productions';
   readonly listings = productionsForPage(productions, this.previous, formatDate(new Date(), 'yyyy-MM-dd', 'en'));
+
+  get selected() {
+    const { title, occurrence = 0 } = this.route.snapshot.params;
+    if (!title) return undefined;
+    return this.listings.find(item => item.title === title && item.occurrence === Number(occurrence));
+  }
 
   constructor(private route: ActivatedRoute) {}
 }

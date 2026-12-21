@@ -1,49 +1,72 @@
-<h1>{{ previous ? 'Previous Productions' : 'Upcoming Productions' }}</h1>
-<ng-container *ngIf="!listings.length">
-  <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
-  <ng-template #comingSoon>
-    <p>Our next production will be announced soon.</p>
-    <a routerLink="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
-  </ng-template>
-</ng-container>
-<article *ngFor="let production of listings">
-  <img class="poster" *ngIf="production.poster" [src]="production.poster" [alt]="production.title + ' poster'" loading="lazy">
-  <div class="production">
-    <span class="status">{{ production.status }}</span>
-    <h2>{{ production.title }}</h2>
-    <p *ngIf="production.description">{{ production.description }}</p>
-    <h3 *ngIf="production.performances.length">Performances</h3>
-    <p *ngIf="!previous && !production.performances.length">Dates to be announced</p>
-    <div class="performance" *ngFor="let performance of production.performances">
-      <div>
-        <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>
-        <span *ngIf="performance.time"> &middot; {{ performance.time }}</span>
-        <div *ngIf="performance.venue">{{ performance.venue }}</div>
-        <div *ngIf="performance.prices && !previous">{{ performance.prices }}</div>
+<ng-template #cards>
+  <h1>{{ heading }}</h1>
+  <ng-container *ngIf="!listings.length">
+    <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
+    <ng-template #comingSoon>
+      <p>Our next production will be announced soon.</p>
+      <a routerLink="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
+    </ng-template>
+  </ng-container>
+  <div class="cards">
+    <a class="card" *ngFor="let production of listings"
+       [routerLink]="[listPath, production.title, { occurrence: production.occurrence }]">
+      <img *ngIf="production.poster" [src]="production.poster" alt="" loading="lazy">
+      <div class="production">
+        <span class="status">{{ production.status }}</span>
+        <h2>{{ production.title }}</h2>
+        <ng-container *ngIf="production.performances[0] as first; else undated">
+          <time [attr.datetime]="first.date">{{ first.date | date:'EEE d MMM yyyy' }}</time>
+          <span *ngIf="first.time"> &middot; {{ first.time }}</span>
+          <div *ngIf="first.venue">{{ first.venue }}</div>
+          <div *ngIf="production.performances.length > 1">+ {{ production.performances.length - 1 }} more</div>
+        </ng-container>
+        <ng-template #undated><div *ngIf="!previous">Dates to be announced</div></ng-template>
+        <span class="view">View details <span aria-hidden="true">&rarr;</span></span>
       </div>
-      <a *ngIf="production.status === 'On sale' && performance.tickets" [href]="performance.tickets">
-        Book tickets &rarr;
-      </a>
-    </div>
-    <details *ngIf="production.credits">
-      <summary>Cast and crew</summary>
-      <p>{{ production.credits }}</p>
-    </details>
-    <details *ngIf="production.reviews?.length">
-      <summary>Reviews</summary>
-      <div *ngFor="let review of production.reviews">
-        <p *ngIf="review.text">{{ review.text }}</p>
-        <a *ngIf="review.url; else source" [href]="review.url">{{ review.source }} &nearr;</a>
-        <ng-template #source>{{ review.source }}</ng-template>
-      </div>
-    </details>
-    <details *ngIf="production.photos?.length">
-      <summary>Production photographs</summary>
-      <div class="gallery">
-        <a *ngFor="let photo of production.photos; index as i" [href]="photo">
-          <img [src]="photo" [alt]="production.title + ' production photograph ' + (i + 1)" loading="lazy">
+    </a>
+  </div>
+</ng-template>
+<ng-container *ngIf="selected as production; else cards">
+  <a class="back" [routerLink]="listPath">&larr; {{ heading }}</a>
+  <h1>{{ production.title }}</h1>
+  <article>
+    <img class="poster" *ngIf="production.poster" [src]="production.poster" [alt]="production.title + ' poster'" loading="lazy">
+    <div class="production">
+      <span class="status">{{ production.status }}</span>
+      <p *ngIf="production.description">{{ production.description }}</p>
+      <h2 class="schedule" *ngIf="production.performances.length">Performances</h2>
+      <p *ngIf="!previous && !production.performances.length">Dates to be announced</p>
+      <div class="performance" *ngFor="let performance of production.performances">
+        <div>
+          <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>
+          <span *ngIf="performance.time"> &middot; {{ performance.time }}</span>
+          <div *ngIf="performance.venue">{{ performance.venue }}</div>
+          <div *ngIf="performance.prices && !previous">{{ performance.prices }}</div>
+        </div>
+        <a *ngIf="production.status === 'On sale' && performance.tickets" [href]="performance.tickets">
+          Book tickets &rarr;
         </a>
       </div>
-    </details>
-  </div>
-</article>
+      <details *ngIf="production.credits">
+        <summary>Cast and crew</summary>
+        <p>{{ production.credits }}</p>
+      </details>
+      <details *ngIf="production.reviews?.length">
+        <summary>Reviews</summary>
+        <div *ngFor="let review of production.reviews">
+          <p *ngIf="review.text">{{ review.text }}</p>
+          <a *ngIf="review.url; else source" [href]="review.url">{{ review.source }} &nearr;</a>
+          <ng-template #source>{{ review.source }}</ng-template>
+        </div>
+      </details>
+      <details *ngIf="production.photos?.length">
+        <summary>Production photographs</summary>
+        <div class="gallery">
+          <a *ngFor="let photo of production.photos; index as i" [href]="photo">
+            <img [src]="photo" [alt]="production.title + ' production photograph ' + (i + 1)" loading="lazy">
+          </a>
+        </div>
+      </details>
+    </div>
+  </article>
+</ng-container>

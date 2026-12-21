@@ -9,7 +9,9 @@ import { GetInvolvedComponent } from './get-involved.component';
 const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'upcoming', component: ProductionsComponent, data: { previous: false } },
+  { path: 'upcoming/:title', component: ProductionsComponent, data: { previous: false } },
   { path: 'previous', component: ProductionsComponent, data: { previous: true } },
+  { path: 'previous/:title', component: ProductionsComponent, data: { previous: true } },
   { path: 'get-involved', component: GetInvolvedComponent },
   { path: 'contact', component: ContactComponent },
   { path: '**', redirectTo: '' }
