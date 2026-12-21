@@ -26,6 +26,18 @@ describe('Production listings', () => {
     expect(previous[0].status).toBe('Completed');
   });
 
+  it('lists undated announcements after scheduled productions until marked completed', () => {
+    const productions = [
+      { title: 'Announcement', status: 'Coming soon' },
+      { title: 'Archive', status: 'Completed', performances: null },
+      { title: 'Preview', status: 'Coming soon', performances: [] },
+      entries[0]
+    ];
+    const upcoming = productionsForPage(productions, false, '2027-04-02');
+    expect(upcoming.map(item => item.title)).toEqual(['Next', 'Announcement', 'Preview']);
+    expect(productionsForPage(productions, true, '2027-04-02').map(item => item.title)).toEqual(['Archive']);
+  });
+
   it('honours an early completion', () => {
     const completed = [{ ...entries[0], status: 'Completed' }];
     expect(productionsForPage(completed, false, '2027-04-01')).toEqual([]);

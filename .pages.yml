@@ -22,11 +22,10 @@ content:
       - name: performances
         label: Performances
         type: object
+        description: Leave empty for Coming soon. Add dates before putting tickets on sale.
         list:
-          min: 1
           collapsible:
             summary: '{date} {time} - {venue}'
-        required: true
         fields:
           - name: date
             label: Performance date

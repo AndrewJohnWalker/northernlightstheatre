@@ -12,7 +12,8 @@
     <span class="status">{{ production.status }}</span>
     <h2>{{ production.title }}</h2>
     <p *ngIf="production.description">{{ production.description }}</p>
-    <h3>Performances</h3>
+    <h3 *ngIf="production.performances.length">Performances</h3>
+    <p *ngIf="!previous && !production.performances.length">Dates to be announced</p>
     <div class="performance" *ngFor="let performance of production.performances">
       <div>
         <time [attr.datetime]="performance.date">{{ performance.date | date:'EEE d MMM yyyy' }}</time>

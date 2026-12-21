@@ -14,7 +14,7 @@ interface Performance {
 interface Production {
   title: string;
   status: string;
-  performances: Performance[];
+  performances?: Performance[] | null;
   description?: string | null;
   poster?: string | null;
   photos?: string[] | null;
@@ -25,12 +25,12 @@ interface Production {
 export function productionsForPage(entries: Production[], previous: boolean, today: string) {
   return entries
     .map(production => {
+      if (!production.performances?.length) {
+        return { ...production, performances: [], sortDate: null };
+      }
       const schedule = [...production.performances].sort((a, b) =>
         a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')
       );
-      if (!schedule.length) {
-        throw new Error(`Missing performance dates for ${production.title}`);
-      }
       const remaining = schedule.filter(performance => performance.date >= today);
       const completed = production.status === 'Completed' || !remaining.length;
       return {
@@ -41,7 +41,11 @@ export function productionsForPage(entries: Production[], previous: boolean, tod
       };
     })
     .filter(production => (production.status === 'Completed') === previous)
-    .sort((a, b) => previous ? b.sortDate.localeCompare(a.sortDate) : a.sortDate.localeCompare(b.sortDate));
+    .sort((a, b) => {
+      if (!a.sortDate) return b.sortDate ? 1 : 0;
+      if (!b.sortDate) return -1;
+      return previous ? b.sortDate.localeCompare(a.sortDate) : a.sortDate.localeCompare(b.sortDate);
+    });
 }
 
 @Component({
