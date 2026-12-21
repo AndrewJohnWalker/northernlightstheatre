@@ -2,7 +2,7 @@
   <div class="bar" (keydown.escape)="menuOpen && menuButton.focus(); menuOpen = false">
     <a class="brand" routerLink="/" aria-label="Northern Lights Theatre home" (click)="menuOpen = false">
       <img src="assets/star.svg" alt="" width="42" height="42">
-      <span>Northern Lights<small>Theatre</small></span>
+      <span class="wordmark">Northern Lights <span>Theatre</span></span>
     </a>
     <button #menuButton type="button" aria-controls="main-nav" [attr.aria-expanded]="menuOpen"
             [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'" (click)="menuOpen = !menuOpen">

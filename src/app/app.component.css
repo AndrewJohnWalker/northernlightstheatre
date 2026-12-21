@@ -30,16 +30,8 @@
 }
 .brand {
   gap: 10px;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: .08em;
-  font-size: 15px;
-}
-small {
-  display: block;
-  font-size: 10px;
-  letter-spacing: .54em;
-  margin-top: 4px;
+  font-size: 26px;
+  white-space: nowrap;
 }
 nav {
   flex-wrap: wrap;
@@ -77,9 +69,8 @@ button { display: none; }
 }
 @media (max-width: 900px) {
   .bar { flex-direction: row; flex-wrap: wrap; width: 90%; padding: 10px 0; gap: 6px; }
-  .brand { font-size: 13px; gap: 8px; }
+  .brand { font-size: 23px; gap: 8px; }
   .brand img { width: 34px; height: 34px; }
-  small { margin-top: 0; font-size: 9px; }
   button {
     display: grid;
     place-items: center;
