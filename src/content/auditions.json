@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "title": "A new play",
+    "description": "come audition",
+    "deadline": "2026-12-21",
+    "applicationUrl": "https://google.com",
+    "published": true
+  }
+]
