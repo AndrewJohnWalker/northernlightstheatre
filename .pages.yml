@@ -3,22 +3,47 @@ media:
   output: /northernlightstheatre/assets/posters
 content:
   - name: shows
-    label: Shows
+    label: Productions
     type: file
     path: src/content/shows.json
     list: true
     fields:
-      - { name: title, label: Show title, type: string, required: true }
-      - name: start
-        label: Opening date
-        type: date
+      - { name: title, label: Production title, type: string, required: true }
+      - { name: poster, label: Poster or promotional artwork, type: image }
+      - { name: description, label: Synopsis, type: text }
+      - name: status
+        label: Production status
+        type: select
         required: true
-        options: { format: yyyy-MM-dd }
-      - name: final
-        label: Final date (leave blank for one day)
-        type: date
-        options: { format: yyyy-MM-dd }
-      - { name: venue, label: Venue, type: string }
-      - { name: description, label: About the show, type: text }
-      - { name: poster, label: Poster, type: image }
-      - { name: tickets, label: Booking URL, type: string }
+        default: Coming soon
+        description: Completed moves the production to Previous immediately. Otherwise it moves after the last performance.
+        options:
+          values: [Coming soon, On sale, Sold out, Completed]
+      - name: performances
+        label: Performances
+        type: object
+        list:
+          min: 1
+          collapsible:
+            summary: '{date} {time} - {venue}'
+        required: true
+        fields:
+          - name: date
+            label: Performance date
+            type: date
+            required: true
+            options: { format: yyyy-MM-dd }
+          - { name: time, label: 'Local time (24-hour, e.g. 19:30)', type: string, pattern: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$' }
+          - { name: venue, label: Venue, type: string }
+          - { name: prices, label: Ticket prices, type: string }
+          - { name: tickets, label: External booking URL, type: string, pattern: '^https?://\S+$' }
+      - { name: photos, label: Production photographs, type: image, list: true }
+      - name: reviews
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - { name: source, label: Reviewer or publication, type: string, required: true }
+          - { name: text, label: Review excerpt, type: text }
+          - { name: url, label: External review URL, type: string, pattern: '^https?://\S+$' }
+      - { name: credits, label: Cast and crew, type: text }

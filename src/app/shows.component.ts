@@ -3,21 +3,45 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import shows from '../content/shows.json';
 
-interface Show {
-  title: string;
-  start: string;
-  final?: string | null;
+interface Performance {
+  date: string;
+  time?: string | null;
   venue?: string | null;
-  description?: string | null;
-  poster?: string | null;
+  prices?: string | null;
   tickets?: string | null;
 }
 
-export function showsForPage(entries: Show[], previous: boolean, today: string): Show[] {
-  const end = (show: Show) => show.final || show.start;
+interface Show {
+  title: string;
+  status: string;
+  performances: Performance[];
+  description?: string | null;
+  poster?: string | null;
+  photos?: string[] | null;
+  reviews?: { source: string; text?: string | null; url?: string | null }[] | null;
+  credits?: string | null;
+}
+
+export function showsForPage(entries: Show[], previous: boolean, today: string) {
   return entries
-    .filter(show => (end(show) < today) === previous)
-    .sort((a, b) => previous ? end(b).localeCompare(end(a)) : a.start.localeCompare(b.start));
+    .map(show => {
+      const schedule = [...show.performances].sort((a, b) =>
+        a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '')
+      );
+      if (!schedule.length) {
+        throw new Error(`Missing performance dates for ${show.title}`);
+      }
+      const remaining = schedule.filter(performance => performance.date >= today);
+      const completed = show.status === 'Completed' || !remaining.length;
+      return {
+        ...show,
+        status: completed ? 'Completed' : show.status,
+        performances: completed ? schedule : remaining,
+        sortDate: completed ? schedule[schedule.length - 1].date : remaining[0].date
+      };
+    })
+    .filter(show => (show.status === 'Completed') === previous)
+    .sort((a, b) => previous ? b.sortDate.localeCompare(a.sortDate) : a.sortDate.localeCompare(b.sortDate));
 }
 
 @Component({
