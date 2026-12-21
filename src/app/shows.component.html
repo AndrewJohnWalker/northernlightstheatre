@@ -1,8 +1,8 @@
-<h1>{{ previous ? 'Previous Shows' : 'Upcoming Shows' }}</h1>
+<h1>{{ previous ? 'Previous Productions' : 'Upcoming Productions' }}</h1>
 <ng-container *ngIf="!listings.length">
   <p *ngIf="previous; else comingSoon">Past productions will appear here after their final performance.</p>
   <ng-template #comingSoon>
-    <p>Our next show will be announced soon.</p>
+    <p>Our next production will be announced soon.</p>
     <a routerLink="/contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
   </ng-template>
 </ng-container>

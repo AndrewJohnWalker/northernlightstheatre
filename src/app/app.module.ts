@@ -6,12 +6,14 @@ import { AppComponent } from './app.component';
 import { ShowsComponent } from './shows.component';
 import { ContactComponent } from './contact.component';
 import { HomeComponent } from './home.component';
+import { GetInvolvedComponent } from './get-involved.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
     ShowsComponent,
+    GetInvolvedComponent,
     ContactComponent
   ],
   imports: [
